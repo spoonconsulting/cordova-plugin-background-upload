@@ -62,8 +62,10 @@ Param | Description
 -------- | -------
 id | a unique id of the file (UUID string)
 filePath | the absolute path for the file to upload
-fileKey | the name of the key to use for the file
+fileKey | the name of the key to use for the file (used for multipart uploads)
 serverUrl | remote server url
+requestMethod | optional HTTP method (defaults to `POST` for multipart uploads, `PUT` for `raw` uploads)
+uploadType | optional upload mode; set to `"raw"` to send the raw file body directly (e.g. for Azure Blob Storage or presigned URLs) instead of `multipart/form-data`. When set to `"raw"`, `fileKey` and `parameters` are ignored and a custom `Content-Type` header is respected if provided.
 headers | custom http headers
 parameters | custom parameters for multipart data
 notificationTitle | Notification title when file is being uploaded (Android only)
